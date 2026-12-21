@@ -1,0 +1,70 @@
+@import 'tailwindcss';
+
+@theme {
+  --font-sans: 'Public Sans', ui-sans-serif, system-ui, sans-serif;
+  --font-display: 'Archivo', ui-sans-serif, system-ui, sans-serif;
+
+  --color-bone: #f4f5f2;
+  --color-ink: #0e1b2a;
+  --color-muted: #536172;
+  --color-line: #d9dee2;
+  --color-enamel: #10263b;
+  --color-enamel-dark: #0a1928;
+  --color-enamel-soft: #e6edf3;
+  --color-tide: #2a6f93;
+  --color-brass: #a8843f;
+  --color-brass-ink: #7d6023;
+  --color-brass-soft: #f3ead6;
+}
+
+/* Headlines and room numbers: Archivo at an expanded width, like engraved signage */
+@utility display {
+  font-family: var(--font-display);
+  font-stretch: 118%;
+  font-weight: 700;
+  letter-spacing: -0.012em;
+  line-height: 1.08;
+}
+
+/* The door plate: used for room numbers everywhere */
+@utility plate {
+  font-family: var(--font-display);
+  font-stretch: 125%;
+  font-weight: 800;
+  font-variant-numeric: tabular-nums;
+  background: var(--color-enamel);
+  color: var(--color-bone);
+  border-radius: 4px;
+  border-bottom: 3px solid var(--color-brass);
+  padding: 0.2rem 0.6rem 0.15rem;
+  letter-spacing: 0.02em;
+  line-height: 1.2;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  background: var(--color-bone);
+  color: var(--color-ink);
+  font-family: var(--font-sans);
+  -webkit-font-smoothing: antialiased;
+}
+
+:focus-visible {
+  outline: 2px solid var(--color-tide);
+  outline-offset: 2px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    transition-duration: 0.01ms !important;
+  }
+}

@@ -1,0 +1,22 @@
+# Render Blueprint: creates the API service. Secrets are entered in the dashboard (sync: false).
+services:
+  - type: web
+    name: grand-hotel-api
+    runtime: node
+    plan: free
+    buildCommand: npm install && npm run build --workspace server
+    startCommand: npm run start --workspace server
+    healthCheckPath: /api/health
+    envVars:
+      - key: NODE_VERSION
+        value: 22
+      - key: SUPABASE_URL
+        sync: false
+      - key: SUPABASE_SERVICE_ROLE_KEY
+        sync: false
+      - key: JWT_SECRET
+        generateValue: true
+      - key: CLIENT_URL
+        sync: false
+      - key: TAX_RATE
+        value: "0.10"

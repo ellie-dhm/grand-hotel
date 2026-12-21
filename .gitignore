@@ -1,0 +1,10 @@
+node_modules
+dist
+.env
+.env.local
+coverage
+*.log
+.DS_Store
+client/test-results
+client/playwright-report
+.pgtest
