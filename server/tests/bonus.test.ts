@@ -207,6 +207,16 @@ describe('reviews', () => {
   });
 });
 
+describe('ratings are optional', () => {
+  it('rooms still load when the ratings view cannot be read', async () => {
+    db.on('rooms', { data: [{ id: IDS.room, number: '101', name: 'x', type: 'single', price_per_night: 80 }] });
+    db.on('room_ratings', { error: { code: '42P01', message: 'relation "room_ratings" does not exist' } });
+    const res = await request(app).get('/api/rooms');
+    expect(res.status).toBe(200);
+    expect(res.body.data[0]).toMatchObject({ averageRating: null, reviewCount: 0 });
+  });
+});
+
 describe('admin pricing routes', () => {
   it('guests and reception cannot read or change pricing (403)', async () => {
     expect((await request(app).get('/api/pricing/rules').set('Authorization', asGuest())).status).toBe(403);

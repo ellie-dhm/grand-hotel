@@ -1,5 +1,4 @@
 import { supabase } from '../config/supabase.js';
-import { AppError } from '../lib/errors.js';
 
 /** Adds average_rating and review_count to rooms (null / 0 when nobody has reviewed yet). */
 export async function attachRatings<T extends { id: string }>(rooms: T[] | T | null) {
@@ -11,7 +10,8 @@ export async function attachRatings<T extends { id: string }>(rooms: T[] | T | n
     .from('room_ratings')
     .select('room_id, average_rating, review_count')
     .in('room_id', list.map((r) => r.id));
-  if (error) throw new AppError(500, error.message);
+  // Ratings are a nice-to-have: if they cannot be read, still show the rooms.
+  if (error) console.error('room_ratings unavailable (is migration 005 applied?):', error.message);
 
   const byRoom = new Map(((data ?? []) as any[]).map((r) => [r.room_id as string, r]));
   const withRating = list.map((room) => {
