@@ -31,7 +31,7 @@ export default function RoomCard({ room, checkIn, checkOut }: { room: Room; chec
         <span className="plate absolute left-3 top-3 text-lg">{room.number}</span>
       </div>
       <div className="flex flex-1 flex-col p-4">
-        <h3 className="display text-lg group-hover:underline">{room.name}</h3>
+        <h2 className="display text-lg group-hover:underline">{room.name}</h2>
         <p className="mt-1 flex items-center gap-1.5 text-sm text-muted">
           {roomTypeLabel(room.type)} room, sleeps {room.capacity}
           <Users className="size-3.5" aria-hidden />
