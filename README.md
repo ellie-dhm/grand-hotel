@@ -4,17 +4,18 @@ A full-stack hotel booking app: guests search and book rooms, receptionists run 
 
 **Live demo:** https://grand-hotel-ruby.vercel.app  
 **API:** https://grand-hotel-api.onrender.com/api/health  
-**Code:** this repository
+**Code:** this repository  
+**Case study:** [docs/case-study.pdf](docs/case-study.pdf)
 
 > The API runs on a free Render plan and sleeps when idle. The first request after a quiet period can take about 30 seconds.
 
-**Demo accounts** (created by `npm run seed:users`):
+**Demo accounts** (all three share the same demo password; it only protects this demo project):
 
 | Role | Email | Password |
 |---|---|---|
-| Guest | guest@grandhotel.test | _add yours here_ |
-| Receptionist | reception@grandhotel.test | _add yours here_ |
-| Admin | admin@grandhotel.test | _add yours here_ |
+| Guest | guest@grandhotel.test | `DemoPass123` |
+| Receptionist | reception@grandhotel.test | `DemoPass123` |
+| Admin | admin@grandhotel.test | `DemoPass123` |
 
 ## Screenshots
 
